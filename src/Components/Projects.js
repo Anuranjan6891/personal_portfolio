@@ -1,58 +1,25 @@
-
-import { Container, Row, Col, Tab, Nav } from "react-bootstrap";
+import { useState } from "react";
+import { Container, Row, Col, Tab, Nav, Modal } from "react-bootstrap";
+import { BoxArrowUpRight, CheckCircle } from "react-bootstrap-icons";
 import { ProjectCard } from "./ProjectCard";
-
-import projImg1 from "../assets/img/project img1.png";
-import projImg2 from "../assets/img/project img2.png";
-import projImg3 from "../assets/img/project img3.png";
-import projImg4 from "../assets/img/project img4.png"
 import colorSharp2 from "../assets/img/color-sharp2.png";
-
 import "animate.css";
 import TrackVisibility from "react-on-screen";
+import { projectsData } from "../data/resumeData";
 
 export const Projects = () => {
-  const projects = [
-    {
-      title: "Music Clone App",
-      description:
-        "Developed a responsive music player interface using HTML, CSS, and JavaScript. Implemented play, pause, next, previous, progress tracking, and volume controls for an interactive music-streaming experience.",
-      imgUrl: projImg3,
-      category: "web",
-    },
-    {
-      title: "NALAM – Elderly Care & Local Assistance Platform",
-      description:
-        "Built a platform that helps families discover caregiving and local assistance services for elderly individuals. Includes service discovery, caregiver information, trust and safety details, and assistance request workflows.",
-      imgUrl: projImg1,
-      category: "web",
-    },
-    {
-      title: "AgentShield – Policy & Privacy Gateway for AI Agents",
-      description:
-        "Developed a full-stack security gateway that intercepts AI-agent tool requests and allows, blocks, or routes high-risk actions for human approval. Includes contextual authorization, tool-level access control, PII detection and redaction, and a real-time audit dashboard.",
-      imgUrl: projImg2,
-      category: "other",
-    },
-    {
-      title: "ClassGuard – Smart Classroom Management Platform",
-      description:
-        "Designed a centralized platform for classroom activities, academic information, and parent-teacher communication. Helps teachers and parents share classroom updates and student-related information through a structured workflow.",
-      imgUrl: projImg4,
-      category: "other",
-    },
-  ];
+  const [selectedProject, setSelectedProject] = useState(null);
 
   const renderProjects = (category) =>
-    projects
+    projectsData
       .filter(
-        (project) =>
-          category === "all" || project.category === category
+        (project) => category === "all" || project.category === category
       )
       .map((project) => (
         <ProjectCard
-          key={project.title}
-          {...project}
+          key={project.id}
+          project={project}
+          onSelect={setSelectedProject}
         />
       ));
 
@@ -61,71 +28,61 @@ export const Projects = () => {
       <Container>
         <Row>
           <Col xs={12}>
-            <TrackVisibility>
+            <TrackVisibility once>
               {({ isVisible }) => (
                 <div
                   className={
-                    isVisible
-                      ? "animate__animated animate__fadeIn"
-                      : ""
+                    isVisible ? "animate__animated animate__fadeIn" : ""
                   }
                 >
+                  <span className="section-eyebrow text-center d-block">
+                    FEATURED WORK
+                  </span>
                   <h2>Projects</h2>
 
-                  <p>
-                    Here are some of the projects I have worked on
-                    across web development, application security,
-                    and classroom management. Through these
-                    projects, I have explored responsive UI design,
-                    interactive functionality, full-stack
-                    development, and practical software solutions.
+                  <p className="project-intro">
+                    Selected full-stack and frontend projects spanning AI-agent
+                    security gateways, elderly-care service discovery, classroom
+                    coordination platforms, and interactive web applications.
                   </p>
 
-                  <Tab.Container
-                    id="projects-tabs"
-                    defaultActiveKey="all"
-                  >
+                  <Tab.Container id="projects-tabs" defaultActiveKey="all">
                     <Nav
                       variant="pills"
                       className="nav-pills mb-5 justify-content-center align-items-center"
                     >
                       <Nav.Item>
-                        <Nav.Link eventKey="all">
-                          All Projects
+                        <Nav.Link eventKey="all">All Projects</Nav.Link>
+                      </Nav.Item>
+
+                      <Nav.Item>
+                        <Nav.Link eventKey="fullstack">
+                          Full-Stack &amp; Security
                         </Nav.Link>
                       </Nav.Item>
 
                       <Nav.Item>
-                        <Nav.Link eventKey="web">
-                          Web Development
-                        </Nav.Link>
-                      </Nav.Item>
-
-                      <Nav.Item>
-                        <Nav.Link eventKey="other">
-                          Other Projects
-                        </Nav.Link>
+                        <Nav.Link eventKey="web">Frontend &amp; Web</Nav.Link>
                       </Nav.Item>
                     </Nav>
 
-                    <Tab.Content
-                      id="slideInUp"
-                      className={
-                        isVisible
-                          ? "animate__animated animate__slideInUp"
-                          : ""
-                      }
-                    >
+                    <Tab.Content id="slideInUp">
                       <Tab.Pane eventKey="all">
-                        <Row>{renderProjects("all")}</Row>
+                        <Row className="project-grid">
+                          {renderProjects("all")}
+                        </Row>
+                      </Tab.Pane>
+
+                      <Tab.Pane eventKey="fullstack">
+                        <Row className="project-grid">
+                          {renderProjects("fullstack")}
+                        </Row>
                       </Tab.Pane>
 
                       <Tab.Pane eventKey="web">
-                        <Row>{renderProjects("web")}</Row>
-                      </Tab.Pane>
-
-                      <Tab.Pane eventKey="other">
-                        <Row>{renderProjects("other")}</Row>
+                        <Row className="project-grid">
+                          {renderProjects("web")}
+                        </Row>
                       </Tab.Pane>
                     </Tab.Content>
                   </Tab.Container>
@@ -136,6 +93,77 @@ export const Projects = () => {
         </Row>
       </Container>
 
+      <Modal
+        show={Boolean(selectedProject)}
+        onHide={() => setSelectedProject(null)}
+        centered
+        size="lg"
+        contentClassName="project-modal-content"
+      >
+        {selectedProject && (
+          <>
+            <Modal.Header closeButton closeVariant="white">
+              <div>
+                <span className="project-category-badge mb-2 d-inline-block">
+                  {selectedProject.categoryLabel}
+                </span>
+                <Modal.Title>{selectedProject.title}</Modal.Title>
+                <p className="project-modal-subtitle">
+                  {selectedProject.subtitle}
+                </p>
+              </div>
+            </Modal.Header>
+            <Modal.Body>
+              <div className="project-modal-image-wrap">
+                <img
+                  src={selectedProject.imgUrl}
+                  alt={`${selectedProject.title} preview`}
+                />
+              </div>
+
+              <h5 className="project-modal-heading">Key Contributions</h5>
+              <ul className="project-modal-highlights">
+                {selectedProject.highlights.map((item) => (
+                  <li key={item}>
+                    <CheckCircle size={16} aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <h5 className="project-modal-heading">Technologies Used</h5>
+              <div className="project-tech-list">
+                {selectedProject.tech.map((item) => (
+                  <span className="project-tech-pill" key={item}>
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </Modal.Body>
+            <Modal.Footer>
+              {selectedProject.liveUrl && (
+                <a
+                  href={selectedProject.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="project-live-link"
+                >
+                  <span>Visit Live Application</span>
+                  <BoxArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              )}
+              <button
+                type="button"
+                className="project-modal-close-btn"
+                onClick={() => setSelectedProject(null)}
+              >
+                Close
+              </button>
+            </Modal.Footer>
+          </>
+        )}
+      </Modal>
+
       <img
         className="background-image-right"
         src={colorSharp2}
@@ -145,5 +173,3 @@ export const Projects = () => {
     </section>
   );
 };
-
-

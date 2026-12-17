@@ -1,8 +1,8 @@
 import { Container, Row, Col } from "react-bootstrap";
-// import logo from "../assets/img/logo.svg";
 import navIcon1 from "../assets/img/nav-icon1.svg";
-import navIcon2 from "../assets/img/nav-icon2.png";
+import navIcon2 from "../assets/img/nav-icon2.svg";
 import navIcon3 from "../assets/img/nav-icon3.svg";
+import { profileData } from "../data/resumeData";
 
 export const Footer = () => {
   return (
@@ -10,11 +10,18 @@ export const Footer = () => {
       <Container>
         <Row className="footer-main align-items-start">
           <Col xs={12} md={5} className="footer-brand">
-            <a href="#home" aria-label="Back to Home">
-              {/* <img src={logo} alt="Portfolio Logo" className="footer-logo" /> */}
+            <a
+              href="#home"
+              className="brand-wordmark footer-wordmark"
+              aria-label="Back to Home"
+            >
+              {/* <span className="brand-monogram">MK</span> */}
+              <span className="brand-name">{profileData.name}</span>
             </a>
             <p className="footer-description">
-              Building reliable software solutions and responsive web applications through modern technologies, clean code, and problem-solving.
+              B.Tech IT student building responsive frontend interfaces,
+              full-stack applications, and reliable user experiences with
+              React.js, Node.js, Spring Boot, and Firebase.
             </p>
           </Col>
 
@@ -22,17 +29,26 @@ export const Footer = () => {
             <h5>Explore</h5>
             <a href="#home">Home</a>
             <a href="#skills">Skills</a>
+            <a href="#experience">Experience &amp; Education</a>
             <a href="#projects">Projects</a>
             <a href="#connect">Contact</a>
           </Col>
 
           <Col xs={12} sm={6} md={4} className="footer-connect">
-            <h5>Let's Connect</h5>
-            <p>Have an idea or opportunity? Let's connect.</p>
+            <h5>Let&apos;s Connect</h5>
+            <p>
+              {profileData.location} ·{" "}
+              <a
+                href={`mailto:${profileData.email}`}
+                className="footer-email-link"
+              >
+                {profileData.email}
+              </a>
+            </p>
 
             <div className="social-icon">
               <a
-                href="https://www.linkedin.com/"
+                href={profileData.linkedin}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="LinkedIn"
@@ -41,7 +57,7 @@ export const Footer = () => {
               </a>
 
               <a
-                href="https://github.com/"
+                href={profileData.github}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="GitHub"
@@ -50,7 +66,7 @@ export const Footer = () => {
               </a>
 
               <a
-                href="https://www.instagram.com/"
+                href={profileData.instagram}
                 target="_blank"
                 rel="noreferrer"
                 aria-label="Instagram"
@@ -64,12 +80,13 @@ export const Footer = () => {
         <Row className="footer-bottom align-items-center">
           <Col xs={12} sm={8}>
             <p>
-              © {new Date().getFullYear()} All Rights Reserved.
-              Designed & Developed with care.
+              © {new Date().getFullYear()} {profileData.name}. All Rights
+              Reserved.
             </p>
           </Col>
-
-          
+          <Col xs={12} sm={4} className="footer-back-top">
+            <a href="#home">Back to top ↑</a>
+          </Col>
         </Row>
       </Container>
     </footer>
